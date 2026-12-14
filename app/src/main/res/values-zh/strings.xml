@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LAIT PRO</string>
+    <string name="settings_and_support">设置与技术支持</string>
+    <string name="languages_tab">语言选择 (20)</string>
+    <string name="support_tab">技术支持</string>
+    <string name="security_tab">安全与授权</string>
+    <string name="under_development_title">技术支持与在线服务</string>
+    <string name="under_development_tag">开发中 🛠️ UNDER DEVELOPMENT</string>
+    <string name="under_development_desc">技术支持与智能客服功能正在开发优化中。在线工单与即时帮助将在下一个版本中推出。</string>
+    <string name="temp_contact_info">临时直接联系方式</string>
+    <string name="temp_email">如有紧急情况，请发送邮件至 support@litpro.dz</string>
+    <string name="save_and_close">保存并关闭</string>
+    <string name="consent_title">Firebase Google 登录授权</string>
+    <string name="consent_desc">在创建账户或使用 Google 账号登录前，安全认证系统需要用户的明确同意。</string>
+    <string name="feed_tab">动态</string>
+    <string name="search_tab">探索</string>
+    <string name="messages_tab">消息</string>
+    <string name="rooms_tab">语音房</string>
+    <string name="profile_tab">个人中心</string>
+    <string name="kyc_verification">KYC 实名认证</string>
+    <string name="kyc_status_verified">KYC 已认证</string>
+    <string name="kyc_status_pending">审核中</string>
+    <string name="kyc_status_unverified">未认证</string>
+    <string name="kyc_document_submission_tracker">证件提交追踪</string>
+</resources>

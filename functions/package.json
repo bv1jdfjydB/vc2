@@ -1,0 +1,14 @@
+{
+  "name": "izexs-functions",
+  "description": "Firebase Cloud Functions for izexs (Agora RTC tokens, OTP rate limiting, FCM notifications)",
+  "engines": {
+    "node": "20"
+  },
+  "main": "index.js",
+  "dependencies": {
+    "agora-token": "^2.0.5",
+    "firebase-admin": "^13.0.1",
+    "firebase-functions": "^6.1.1"
+  },
+  "private": true
+}

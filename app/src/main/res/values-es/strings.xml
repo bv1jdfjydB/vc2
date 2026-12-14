@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LAIT PRO</string>
+    <string name="settings_and_support">Ajustes y Soporte Técnico</string>
+    <string name="languages_tab">Idiomas (20)</string>
+    <string name="support_tab">Soporte Técnico</string>
+    <string name="security_tab">Seguridad y Consentimiento</string>
+    <string name="under_development_title">Soporte Técnico y Servicio en Vivo</string>
+    <string name="under_development_tag">EN DESARROLLO 🛠️</string>
+    <string name="under_development_desc">El servicio de soporte técnico e inteligencia automática está actualmente en desarrollo. El sistema de tickets estará disponible en la próxima actualización.</string>
+    <string name="temp_contact_info">Contacto Directo Temporal</string>
+    <string name="temp_email">Para urgencias, escriba a support@litpro.dz</string>
+    <string name="save_and_close">Guardar y Cerrar</string>
+    <string name="consent_title">Consentimiento de Inicio de Sesión con Google</string>
+    <string name="consent_desc">La autenticación segura requiere el consentimiento explícito del usuario antes de crear una cuenta o iniciar sesión.</string>
+    <string name="feed_tab">Inicio</string>
+    <string name="search_tab">Explorar</string>
+    <string name="messages_tab">Mensajes</string>
+    <string name="rooms_tab">Salas</string>
+    <string name="profile_tab">Perfil</string>
+    <string name="kyc_verification">Verificación KYC</string>
+    <string name="kyc_status_verified">KYC Verificado</string>
+    <string name="kyc_status_pending">En revisión</string>
+    <string name="kyc_status_unverified">No verificado</string>
+    <string name="kyc_document_submission_tracker">Seguimiento de envío de documentos</string>
+</resources>

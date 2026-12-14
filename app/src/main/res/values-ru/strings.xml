@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LAIT PRO</string>
+    <string name="settings_and_support">Настройки и Техподдержка</string>
+    <string name="languages_tab">Языки (20)</string>
+    <string name="support_tab">Техподдержка</string>
+    <string name="security_tab">Безопасность и Согласие</string>
+    <string name="under_development_title">Техническая Поддержка</string>
+    <string name="under_development_tag">В РАЗРАБОТКЕ 🛠️</string>
+    <string name="under_development_desc">Служба поддержки и автоматический онлайн-ответчик находятся в процессе разработки. Прямая система тикетов будет доступна в следующем обновлении.</string>
+    <string name="temp_contact_info">Временный Прямой Контакт</string>
+    <string name="temp_email">По срочным вопросам: support@litpro.dz</string>
+    <string name="save_and_close">Сохранить и Закрыть</string>
+    <string name="consent_title">Согласие Firebase Google Sign-In</string>
+    <string name="consent_desc">Безопасная аутентификация требует явного согласия пользователя перед созданием учетной записи или входом в систему.</string>
+    <string name="feed_tab">Лента</string>
+    <string name="search_tab">Поиск</string>
+    <string name="messages_tab">Сообщения</string>
+    <string name="rooms_tab">Комнаты</string>
+    <string name="profile_tab">Профиль</string>
+    <string name="kyc_verification">KYC-проверка</string>
+    <string name="kyc_status_verified">KYC подтверждено</string>
+    <string name="kyc_status_pending">На проверке</string>
+    <string name="kyc_status_unverified">Не подтверждено</string>
+    <string name="kyc_document_submission_tracker">Статус отправки документов</string>
+</resources>

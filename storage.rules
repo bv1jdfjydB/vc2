@@ -1,0 +1,75 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isImage() {
+      return request.resource != null &&
+             request.resource.contentType != null &&
+             request.resource.contentType.matches('image/.*');
+    }
+
+    function isVideo() {
+      return request.resource != null &&
+             request.resource.contentType != null &&
+             request.resource.contentType.matches('video/.*');
+    }
+
+    function isAudio() {
+      return request.resource != null &&
+             request.resource.contentType != null &&
+             request.resource.contentType.matches('audio/.*');
+    }
+
+    // Voice messages: owner-only uploads (audio/*, max 15 MB), signed-in read
+    match /voice_messages/{userId}/{conversationId}/{fileName} {
+      allow read: if isSignedIn();
+      allow write: if isOwner(userId) &&
+                      isAudio() &&
+                      request.resource.size <= 15 * 1024 * 1024;
+    }
+
+    // Feed & Reel post media (including real voice posts): owner-only uploads, signed-in read
+    match /posts/{userId}/{allPaths=**} {
+      allow read: if isSignedIn();
+      allow write: if isOwner(userId) &&
+                      (isImage() || isVideo() || isAudio()) &&
+                      request.resource.size <= 50 * 1024 * 1024;
+    }
+
+    // Ephemeral story media: owner-only uploads (image or video, max 35 MB)
+    match /stories/{userId}/{allPaths=**} {
+      allow read: if isSignedIn();
+      allow write: if isOwner(userId) &&
+                      (isImage() || isVideo()) &&
+                      request.resource.size <= 35 * 1024 * 1024;
+    }
+
+    // Chat media attachments: owner-only uploads (image/video/audio, max 35 MB)
+    match /chat_media/{userId}/{allPaths=**} {
+      allow read: if isSignedIn();
+      allow write: if isOwner(userId) &&
+                      (isImage() || isVideo() || isAudio()) &&
+                      request.resource.size <= 35 * 1024 * 1024;
+    }
+
+    // User profile avatars: owner-only uploads (image/*, max 5 MB)
+    match /avatars/{userId}/{allPaths=**} {
+      allow read: if isSignedIn();
+      allow write: if isOwner(userId) &&
+                      isImage() &&
+                      request.resource.size <= 5 * 1024 * 1024;
+    }
+
+    // Global default deny
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

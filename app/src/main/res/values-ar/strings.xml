@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LAIT PRO</string>
+    <string name="settings_and_support">الإعدادات والدعم الفني</string>
+    <string name="languages_tab">اللغات (20)</string>
+    <string name="support_tab">الدعم الفني</string>
+    <string name="security_tab">الأمان والتعريف</string>
+    <string name="under_development_title">الدعم الفني والخدمة المباشرة</string>
+    <string name="under_development_tag">قيد التطوير 🛠️ UNDER DEVELOPMENT</string>
+    <string name="under_development_desc">قسم الدعم الفني والمساعدة المباشرة والرد الآلي الذكي قيد التطوير والتحسين حالياً. ستوفر الخدمة تذاكر الدعم المباشرة والمساعدة الفورية للمستثمرين وأصحاب المشاريع في التحديث المباشر القادم.</string>
+    <string name="temp_contact_info">التواصل المباشر المؤقت</string>
+    <string name="temp_email">للحالات المستعجلة، يمكن التواصل عبر البريد الإلكتروني الرسمي: support@litpro.dz</string>
+    <string name="save_and_close">حفظ وإغلاق</string>
+    <string name="consent_title">Firebase Google Sign-In Consent</string>
+    <string name="consent_desc">نظام المصادقة الآمن يطلب موافقة المستخدم الصريحة عبر نافذة الحماية قبل إنشاء الحساب أو تسجيل الدخول باستخدام حساب Google أو رقم الهاتف.</string>
+    <string name="feed_tab">الرئيسية</string>
+    <string name="search_tab">استكشاف</string>
+    <string name="messages_tab">الرسائل</string>
+    <string name="rooms_tab">غرف الصوت</string>
+    <string name="profile_tab">الملف الشخصي</string>
+    <string name="kyc_verification">توثيق الهوية</string>
+    <string name="kyc_status_verified">حساب موثق</string>
+    <string name="kyc_status_pending">قيد المراجعة</string>
+    <string name="kyc_status_unverified">غير موثق</string>
+    <string name="kyc_document_submission_tracker">متابعة إرسال الوثائق</string>
+</resources>

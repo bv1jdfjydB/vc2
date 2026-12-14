@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LAIT PRO</string>
+    <string name="settings_and_support">Paramètres et Support Technique</string>
+    <string name="languages_tab">Langues (20)</string>
+    <string name="support_tab">Support Technique</string>
+    <string name="security_tab">Sécurité et Consentement</string>
+    <string name="under_development_title">Support Technique et Service en Direct</string>
+    <string name="under_development_tag">EN DÉVELOPPEMENT 🛠️</string>
+    <string name="under_development_desc">Le service de support technique et d\'assistance automatique est actuellement en cours de développement. Le suivi par tickets sera disponible lors de la prochaine mise à jour.</string>
+    <string name="temp_contact_info">Contact Direct Temporaire</string>
+    <string name="temp_email">Pour toute urgence, contactez support@litpro.dz</string>
+    <string name="save_and_close">Enregistrer et Fermer</string>
+    <string name="consent_title">Consentement Connexion Firebase Google</string>
+    <string name="consent_desc">L\'authentification sécurisée requiert le consentement explicite de l\'utilisateur avant la création de compte ou la connexion.</string>
+    <string name="feed_tab">Flux</string>
+    <string name="search_tab">Explorer</string>
+    <string name="messages_tab">Messages</string>
+    <string name="rooms_tab">Salons</string>
+    <string name="profile_tab">Profil</string>
+    <string name="kyc_verification">Vérification KYC</string>
+    <string name="kyc_status_verified">KYC Vérifié</string>
+    <string name="kyc_status_pending">En cours d\'examen</string>
+    <string name="kyc_status_unverified">Non vérifié</string>
+    <string name="kyc_document_submission_tracker">Suivi de soumission des documents</string>
+</resources>

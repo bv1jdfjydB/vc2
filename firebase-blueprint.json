@@ -1,0 +1,629 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile containing PII and wholesale merchant verification metadata, restricted strictly to the owner.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "name": { "type": "string", "description": "Display name." },
+        "firstName": { "type": "string", "description": "First name." },
+        "lastName": { "type": "string", "description": "Last name." },
+        "handle": { "type": "string", "description": "Unique user handle." },
+        "accountType": { "type": "string", "enum": ["STANDARD", "BUSINESS", "INVESTOR"] },
+        "verificationStatus": { "type": "string", "enum": ["UNVERIFIED", "PENDING_KYC", "VERIFIED_BUSINESS", "VERIFIED_INVESTOR"] },
+        "wilaya": { "type": "string" },
+        "companyName": { "type": "string" },
+        "bio": { "type": "string" },
+        "portfolioValuation": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "isProfileCompleted": { "type": "boolean" },
+        "wholesaleStatus": { "type": "string", "enum": ["NONE", "PENDING_REVIEW", "ACTIVATED"] },
+        "wholesaleRequestedAt": { "type": "integer" },
+        "wholesaleActivationAt": { "type": "integer" },
+        "wholesaleStoreName": { "type": "string" },
+        "wholesaleLicenseNumber": { "type": "string" },
+        "premiumTier": { "type": "string", "enum": ["FREE", "PRO", "BUSINESS_VIP"] },
+        "fcmToken": { "type": "string", "description": "Firebase Cloud Messaging device token for push notifications." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "name", "handle", "accountType", "verificationStatus", "isProfileCompleted", "createdAt", "updatedAt"]
+    },
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Public non-PII user profile for online peer discovery, feed attribution, wholesale badge status, and direct messaging.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "handle": { "type": "string" },
+        "accountType": { "type": "string", "enum": ["STANDARD", "BUSINESS", "INVESTOR"] },
+        "verificationStatus": { "type": "string", "enum": ["UNVERIFIED", "PENDING_KYC", "VERIFIED_BUSINESS", "VERIFIED_INVESTOR"] },
+        "wilaya": { "type": "string" },
+        "companyName": { "type": "string" },
+        "bio": { "type": "string" },
+        "portfolioValuation": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "isProfileCompleted": { "type": "boolean" },
+        "discoverable": { "type": "boolean" },
+        "wholesaleStatus": { "type": "string", "enum": ["NONE", "PENDING_REVIEW", "ACTIVATED"] },
+        "wholesaleRequestedAt": { "type": "integer" },
+        "wholesaleActivationAt": { "type": "integer" },
+        "wholesaleStoreName": { "type": "string" },
+        "premiumTier": { "type": "string", "enum": ["FREE", "PRO", "BUSINESS_VIP"] },
+        "lastActiveAt": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "handle", "accountType", "verificationStatus", "discoverable", "createdAt", "updatedAt"]
+    },
+    "WholesaleProduct": {
+      "title": "WholesaleProduct",
+      "description": "Verified wholesale marketplace product listing, publishable only by merchants whose wholesale activation completed its 48-hour waiting period.",
+      "type": "object",
+      "properties": {
+        "sellerId": { "type": "string" },
+        "sellerName": { "type": "string" },
+        "sellerHandle": { "type": "string" },
+        "sellerAvatar": { "type": "string" },
+        "sellerPhone": { "type": "string" },
+        "storeName": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "priceUnit": { "type": "string" },
+        "minOrderQuantity": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "category": { "type": "string" },
+        "saleType": { "type": "string", "enum": ["WHOLESALE", "RETAIL", "BOTH"] },
+        "wilaya": { "type": "string" },
+        "availableQuantity": { "type": "string" },
+        "isVerifiedStore": { "type": "boolean" },
+        "createdAt": { "type": "integer" },
+        "status": { "type": "string", "enum": ["ACTIVE"] },
+        "serverCreatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sellerId", "sellerName", "storeName", "title", "description", "price", "priceUnit", "minOrderQuantity", "category", "saleType", "wilaya", "availableQuantity", "isVerifiedStore", "createdAt", "status", "serverCreatedAt"]
+    },
+    "EphemeralMessage": {
+      "title": "EphemeralMessage",
+      "description": "End-to-end AES-256 encrypted ephemeral direct message between two participants.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "receiverId": { "type": "string" },
+        "content": { "type": "string" },
+        "mediaType": { "type": "string", "enum": ["TEXT", "VOICE", "IMAGE", "VIDEO", "BURN_ON_READ"] },
+        "createdAt": { "type": "integer" },
+        "expiresAt": { "type": "integer" },
+        "isRead": { "type": "boolean" },
+        "readAt": { "type": "integer" },
+        "isSelfDestructed": { "type": "boolean" },
+        "isBurnOnRead": { "type": "boolean" },
+        "isSaved": { "type": "boolean" },
+        "reactions": { "type": "object" },
+        "audioUrl": { "type": "string" },
+        "durationMs": { "type": "integer" },
+        "waveform": { "type": "array" },
+        "burnCountdownSeconds": { "type": "integer" },
+        "participants": { "type": "array" },
+        "ttlExpireAt": { "type": "string", "format": "date-time", "description": "Optional 24-hour TTL timestamp for Firestore automatic deletion." },
+        "serverCreatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "senderName", "receiverId", "content", "mediaType", "createdAt", "expiresAt", "isRead", "isSelfDestructed", "isBurnOnRead", "burnCountdownSeconds", "participants", "serverCreatedAt"]
+    },
+    "SocialPost": {
+      "title": "SocialPost",
+      "description": "Online social and business feed post.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorHandle": { "type": "string" },
+        "authorType": { "type": "string" },
+        "authorVerification": { "type": "string" },
+        "content": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "videoUrl": { "type": "string" },
+        "thumbnailUrl": { "type": "string" },
+        "mediaType": { "type": "string" },
+        "isBusinessPost": { "type": "boolean" },
+        "investmentTarget": { "type": "string" },
+        "wilaya": { "type": "string" },
+        "likesCount": { "type": "integer" },
+        "commentsCount": { "type": "integer" },
+        "sharesCount": { "type": "integer" },
+        "timestamp": { "type": "integer" },
+        "postType": { "type": "string" },
+        "isVoicePost": { "type": "boolean" },
+        "voiceDurationSeconds": { "type": "integer" },
+        "priceOrBudget": { "type": "string" },
+        "professionTag": { "type": "string" },
+        "isWorkerAvailable": { "type": "boolean" },
+        "rating": { "type": "number" },
+        "reviewsCount": { "type": "integer" },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "serverCreatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "content", "likesCount", "commentsCount", "sharesCount", "timestamp", "visibility", "serverCreatedAt"]
+    },
+    "Story": {
+      "title": "Story",
+      "description": "Ephemeral 24-hour user story with optional visual filter and device audio metadata.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorAvatar": { "type": "string" },
+        "mediaUrl": { "type": "string" },
+        "caption": { "type": "string" },
+        "isBusiness": { "type": "boolean" },
+        "createdAt": { "type": "integer" },
+        "expiresAt": { "type": "integer" },
+        "durationHours": { "type": "integer" },
+        "mediaType": { "type": "string" },
+        "filterId": { "type": "string" },
+        "musicTitle": { "type": "string" },
+        "musicArtist": { "type": "string" },
+        "musicUri": { "type": "string" },
+        "musicStartMs": { "type": "integer" },
+        "status": { "type": "string", "enum": ["ACTIVE"] },
+        "serverCreatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "createdAt", "expiresAt", "status", "serverCreatedAt"]
+    },
+    "VoiceRoom": {
+      "title": "VoiceRoom",
+      "description": "Live online audio room.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "topic": { "type": "string" },
+        "hostId": { "type": "string" },
+        "hostName": { "type": "string" },
+        "hostAvatar": { "type": "string" },
+        "hostBadge": { "type": "string" },
+        "speakersCount": { "type": "integer" },
+        "listenersCount": { "type": "integer" },
+        "isLive": { "type": "boolean" },
+        "region": { "type": "string" },
+        "pitchGoal": { "type": "string" },
+        "serverCreatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "topic", "hostId", "hostName", "speakersCount", "listenersCount", "isLive", "serverCreatedAt"]
+    },
+    "TypingStatus": {
+      "title": "TypingStatus",
+      "description": "Ephemeral real-time typing indicator between two chat participants.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string", "description": "UID of the user composing a message." },
+        "receiverId": { "type": "string", "description": "UID of the recipient user." },
+        "isTyping": { "type": "boolean", "description": "Whether the sender is actively typing." },
+        "updatedAtMs": { "type": "integer", "description": "Client epoch millis used for stale timeout expiry." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["senderId", "receiverId", "isTyping", "updatedAtMs", "updatedAt"]
+    },
+    "SavedPost": {
+      "title": "SavedPost",
+      "description": "User's persisted saved/bookmarked post reference.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "postId": { "type": "string", "description": "ID of the saved SocialPost." },
+        "savedAt": { "type": "integer", "description": "Client epoch millis when saved." },
+        "serverCreatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "postId", "savedAt", "serverCreatedAt"]
+    },
+    "MediaChunk": {
+      "title": "MediaChunk",
+      "description": "Chunked base64 video/reel payload enabling cross-device internet playback.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "mediaId": { "type": "string" },
+        "chunkIndex": { "type": "integer" },
+        "totalChunks": { "type": "integer" },
+        "mimeType": { "type": "string" },
+        "data": { "type": "string" },
+        "createdAt": { "type": "integer" },
+        "serverCreatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "mediaId", "chunkIndex", "totalChunks", "mimeType", "data", "createdAt", "serverCreatedAt"]
+    },
+    "FollowEdge": {
+      "title": "FollowEdge",
+      "description": "Social follow relationship between followerId and targetUserId.",
+      "type": "object",
+      "properties": {
+        "followerId": { "type": "string" },
+        "targetUserId": { "type": "string" },
+        "createdAt": { "type": "integer" },
+        "serverCreatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["followerId", "targetUserId", "createdAt", "serverCreatedAt"]
+    },
+    "FriendRequest": {
+      "title": "FriendRequest",
+      "description": "Friend request between two users with live status updates.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "receiverId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderHandle": { "type": "string" },
+        "senderAvatar": { "type": "string" },
+        "receiverName": { "type": "string" },
+        "receiverAvatar": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "ACCEPTED", "DECLINED"] },
+        "createdAt": { "type": "integer" },
+        "updatedAt": { "type": "integer" },
+        "serverCreatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "receiverId", "senderName", "status", "createdAt", "updatedAt", "serverCreatedAt"]
+    },
+    "VideoCallSession": {
+      "title": "VideoCallSession",
+      "description": "1-to-1 video call signaling session scoped strictly to caller and callee.",
+      "type": "object",
+      "properties": {
+        "callId": { "type": "string" },
+        "callerId": { "type": "string" },
+        "callerName": { "type": "string" },
+        "callerAvatar": { "type": "string" },
+        "calleeId": { "type": "string" },
+        "calleeName": { "type": "string" },
+        "calleeAvatar": { "type": "string" },
+        "channelId": { "type": "string" },
+        "participants": { "type": "array" },
+        "status": { "type": "string", "enum": ["RINGING", "CONNECTED", "DECLINED", "ENDED", "MISSED"] },
+        "callerMicMuted": { "type": "boolean" },
+        "callerCameraOn": { "type": "boolean" },
+        "calleeMicMuted": { "type": "boolean" },
+        "calleeCameraOn": { "type": "boolean" },
+        "createdAt": { "type": "integer" },
+        "updatedAt": { "type": "integer" },
+        "serverCreatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["callId", "callerId", "callerName", "calleeId", "calleeName", "channelId", "participants", "status", "callerMicMuted", "callerCameraOn", "calleeMicMuted", "calleeCameraOn", "createdAt", "updatedAt", "serverCreatedAt"]
+    },
+    "StoreOrder": {
+      "title": "StoreOrder",
+      "description": "In-app e-commerce order placed by a buyer to a seller.",
+      "type": "object",
+      "properties": {
+        "buyerId": { "type": "string" },
+        "buyerName": { "type": "string" },
+        "buyerPhone": { "type": "string" },
+        "buyerWilaya": { "type": "string" },
+        "shippingAddress": { "type": "string" },
+        "sellerId": { "type": "string" },
+        "sellerName": { "type": "string" },
+        "productId": { "type": "string" },
+        "productTitle": { "type": "string" },
+        "unitPrice": { "type": "number" },
+        "quantity": { "type": "integer" },
+        "totalPrice": { "type": "number" },
+        "status": { "type": "string", "enum": ["PENDING", "CONFIRMED", "SHIPPED", "DELIVERED", "CANCELLED"] },
+        "participants": { "type": "array" },
+        "createdAt": { "type": "integer" },
+        "updatedAt": { "type": "integer" },
+        "serverCreatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["buyerId", "buyerName", "buyerPhone", "buyerWilaya", "sellerId", "productId", "productTitle", "unitPrice", "quantity", "totalPrice", "status", "participants", "createdAt", "updatedAt", "serverCreatedAt"]
+    },
+    "UserSubscription": {
+      "title": "UserSubscription",
+      "description": "User Premium subscription record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "planId": { "type": "string", "enum": ["FREE", "PRO", "BUSINESS_VIP"] },
+        "planTitle": { "type": "string" },
+        "priceDzd": { "type": "integer" },
+        "status": { "type": "string", "enum": ["ACTIVE", "CANCELLED"] },
+        "autoRenew": { "type": "boolean" },
+        "startedAt": { "type": "integer" },
+        "expiresAt": { "type": "integer" },
+        "updatedAt": { "type": "integer" },
+        "serverCreatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "planId", "planTitle", "priceDzd", "status", "autoRenew", "startedAt", "expiresAt", "updatedAt", "serverCreatedAt"]
+    },
+    "ModerationReport": {
+      "title": "ModerationReport",
+      "description": "User-submitted content moderation report reviewed by admins.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string" },
+        "reporterName": { "type": "string" },
+        "targetType": { "type": "string", "enum": ["POST", "USER", "PRODUCT"] },
+        "targetId": { "type": "string" },
+        "targetAuthorId": { "type": "string" },
+        "targetTitle": { "type": "string" },
+        "reason": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "REVIEWED", "DISMISSED", "ACTION_TAKEN"] },
+        "adminNotes": { "type": "string" },
+        "createdAt": { "type": "integer" },
+        "updatedAt": { "type": "integer" },
+        "serverCreatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "reporterName", "targetType", "targetId", "reason", "status", "createdAt", "updatedAt", "serverCreatedAt"]
+    },
+    "AdminMember": {
+      "title": "AdminMember",
+      "description": "Server-provisioned moderator/admin marker document.",
+      "type": "object",
+      "properties": {
+        "role": { "type": "string", "enum": ["ADMIN", "MODERATOR"] }
+      },
+      "required": ["role"]
+    },
+    "TransportAccount": {
+      "title": "TransportAccount",
+      "description": "User registration profile for Yassir-style Passenger & Driver Transport Marketplace.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "handle": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "phone": { "type": "string" },
+        "wilaya": { "type": "string" },
+        "role": { "type": "string", "enum": ["PASSENGER", "DRIVER"] },
+        "vehicleModel": { "type": "string" },
+        "vehiclePlate": { "type": "string" },
+        "vehicleColor": { "type": "string" },
+        "vehicleType": { "type": "string", "enum": ["ECONOMY", "COMFORT", "XL", "INTERCITY"] },
+        "seatsCount": { "type": "integer" },
+        "isDriverOnline": { "type": "boolean" },
+        "isRegistered": { "type": "boolean" },
+        "rating": { "type": "number" },
+        "completedRidesCount": { "type": "integer" },
+        "createdAt": { "type": "integer" },
+        "updatedAt": { "type": "integer" },
+        "serverCreatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "fullName", "wilaya", "role", "vehicleType", "seatsCount", "isDriverOnline", "isRegistered", "rating", "completedRidesCount", "createdAt", "updatedAt", "serverCreatedAt"]
+    },
+    "TransportRide": {
+      "title": "TransportRide",
+      "description": "On-demand ride-hailing trip request and real-time dispatch lifecycle.",
+      "type": "object",
+      "properties": {
+        "rideId": { "type": "string" },
+        "passengerId": { "type": "string" },
+        "passengerName": { "type": "string" },
+        "passengerPhone": { "type": "string" },
+        "driverId": { "type": "string" },
+        "driverName": { "type": "string" },
+        "driverPhone": { "type": "string" },
+        "vehicleInfo": { "type": "string" },
+        "pickupWilaya": { "type": "string" },
+        "pickupAddress": { "type": "string" },
+        "destinationWilaya": { "type": "string" },
+        "destinationAddress": { "type": "string" },
+        "rideType": { "type": "string", "enum": ["ECONOMY", "COMFORT", "XL", "INTERCITY"] },
+        "distanceKm": { "type": "integer" },
+        "estimatedPriceDzd": { "type": "integer" },
+        "passengerNotes": { "type": "string" },
+        "status": { "type": "string", "enum": ["REQUESTED", "ACCEPTED", "ARRIVED", "IN_PROGRESS", "COMPLETED", "CANCELLED"] },
+        "createdAt": { "type": "integer" },
+        "updatedAt": { "type": "integer" },
+        "serverCreatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["rideId", "passengerId", "passengerName", "pickupWilaya", "pickupAddress", "destinationWilaya", "destinationAddress", "rideType", "distanceKm", "estimatedPriceDzd", "status", "createdAt", "updatedAt", "serverCreatedAt"]
+    },
+    "GroupChat": {
+      "title": "GroupChat",
+      "description": "Community group where only the Group Leader admits members and manages Admin and Deputy Admin roles.",
+      "type": "object",
+      "properties": {
+        "groupId": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "leaderId": { "type": "string" },
+        "leaderName": { "type": "string" },
+        "adminIds": { "type": "array" },
+        "deputyAdminIds": { "type": "array" },
+        "memberIds": { "type": "array" },
+        "pendingMemberIds": { "type": "array" },
+        "memberNames": { "type": "object" },
+        "pendingMemberNames": { "type": "object" },
+        "isDiscoverable": { "type": "boolean" },
+        "ephemeral24hEnabled": { "type": "boolean" },
+        "lastMessagePreview": { "type": "string" },
+        "lastMessageAt": { "type": "integer" },
+        "createdAt": { "type": "integer" },
+        "updatedAt": { "type": "integer" },
+        "serverCreatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["groupId", "name", "leaderId", "leaderName", "adminIds", "deputyAdminIds", "memberIds", "pendingMemberIds", "isDiscoverable", "ephemeral24hEnabled", "lastMessageAt", "createdAt", "updatedAt", "serverCreatedAt"]
+    },
+    "GroupMessage": {
+      "title": "GroupMessage",
+      "description": "Group chat message with optional 24-hour auto-deletion TTL.",
+      "type": "object",
+      "properties": {
+        "messageId": { "type": "string" },
+        "groupId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderRole": { "type": "string", "enum": ["LEADER", "ADMIN", "DEPUTY_ADMIN", "MEMBER"] },
+        "content": { "type": "string" },
+        "createdAt": { "type": "integer" },
+        "expiresAt": { "type": "integer" },
+        "ttlExpireAt": { "type": "string", "format": "date-time" },
+        "serverCreatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["messageId", "groupId", "senderId", "senderName", "senderRole", "content", "createdAt", "expiresAt", "serverCreatedAt"]
+    },
+    "PostComment": {
+      "title": "PostComment",
+      "description": "Real-time online comment and threaded reply on a social post or reel with self-scoped likes.",
+      "type": "object",
+      "properties": {
+        "commentId": { "type": "string" },
+        "postId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorAvatar": { "type": "string" },
+        "parentCommentId": { "type": "string" },
+        "replyToAuthorId": { "type": "string" },
+        "replyToAuthorName": { "type": "string" },
+        "content": { "type": "string" },
+        "likedByIds": { "type": "array" },
+        "createdAt": { "type": "integer" },
+        "serverCreatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["commentId", "postId", "authorId", "authorName", "content", "likedByIds", "createdAt", "serverCreatedAt"]
+    },
+    "DailySnap": {
+      "title": "DailySnap",
+      "description": "24-hour view-once daily photo snap with per-viewer emoji reactions",
+      "type": "object",
+      "properties": {
+        "snapId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorAvatar": { "type": "string" },
+        "mediaUrl": { "type": "string" },
+        "caption": { "type": "string" },
+        "viewedByIds": { "type": "array" },
+        "reactions": { "type": "object" },
+        "createdAt": { "type": "integer" },
+        "expiresAt": { "type": "integer" },
+        "status": { "type": "string", "enum": ["ACTIVE"] },
+        "serverCreatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["snapId", "authorId", "authorName", "mediaUrl", "viewedByIds", "reactions", "createdAt", "expiresAt", "status", "serverCreatedAt"]
+    },
+    "ActivityNotification": {
+      "title": "ActivityNotification",
+      "description": "Real-time social activity notification sent to a target user when an actor likes, comments, replies, mentions/tags, visits profile, or adds them to a group.",
+      "type": "object",
+      "properties": {
+        "notificationId": { "type": "string" },
+        "targetUserId": { "type": "string" },
+        "actorId": { "type": "string" },
+        "actorName": { "type": "string" },
+        "actorHandle": { "type": "string" },
+        "actorAvatar": { "type": "string" },
+        "type": { "type": "string", "enum": ["POST_LIKE", "POST_COMMENT", "COMMENT_REPLY", "MENTION", "PROFILE_VISIT", "GROUP_ADDED"] },
+        "message": { "type": "string" },
+        "relatedPostId": { "type": "string" },
+        "relatedCommentId": { "type": "string" },
+        "relatedGroupId": { "type": "string" },
+        "relatedGroupName": { "type": "string" },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "integer" },
+        "serverCreatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["notificationId", "targetUserId", "actorId", "actorName", "type", "message", "isRead", "createdAt", "serverCreatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only private user profile including email, phone, and wholesale verification status."
+    },
+    "/users/{userId}/saved_posts/{postId}": {
+      "schema": { "$ref": "#/entities/SavedPost" },
+      "description": "Owner-only saved/bookmarked posts subcollection."
+    },
+    "/public_profiles/{userId}": {
+      "schema": { "$ref": "#/entities/PublicProfile" },
+      "description": "Discoverable public user profiles for chat and social networking."
+    },
+    "/wholesale_products/{productId}": {
+      "schema": { "$ref": "#/entities/WholesaleProduct" },
+      "description": "Online wholesale marketplace products gated to merchants activated after 48-hour verification."
+    },
+    "/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/EphemeralMessage" },
+      "description": "Encrypted 24h ephemeral direct messages scoped to participants."
+    },
+    "/social_posts/{postId}": {
+      "schema": { "$ref": "#/entities/SocialPost" },
+      "description": "Public online social and business feed posts."
+    },
+    "/social_posts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/PostComment" },
+      "description": "Real-time comments and likes on social posts and reels."
+    },
+    "/stories/{storyId}": {
+      "schema": { "$ref": "#/entities/Story" },
+      "description": "Ephemeral 24-hour user stories."
+    },
+    "/daily_snaps/{snapId}": {
+      "schema": { "$ref": "#/entities/DailySnap" },
+      "description": "View-once 24-hour daily photo snaps shown in Messages with emoji reactions."
+    },
+    "/voice_rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/VoiceRoom" },
+      "description": "Live online audio rooms."
+    },
+    "/typing_status/{typingId}": {
+      "schema": { "$ref": "#/entities/TypingStatus" },
+      "description": "Real-time typing indicator documents scoped to sender and receiver."
+    },
+    "/media_chunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/MediaChunk" },
+      "description": "Chunked media storage for cross-device video and reel playback."
+    },
+    "/follows/{followId}": {
+      "schema": { "$ref": "#/entities/FollowEdge" },
+      "description": "Social follow edges between users."
+    },
+    "/friend_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/FriendRequest" },
+      "description": "Friend requests scoped to sender and receiver."
+    },
+    "/video_calls/{callId}": {
+      "schema": { "$ref": "#/entities/VideoCallSession" },
+      "description": "Participant-scoped 1-to-1 video call signaling sessions."
+    },
+    "/store_orders/{orderId}": {
+      "schema": { "$ref": "#/entities/StoreOrder" },
+      "description": "E-commerce orders scoped to buyer, seller, and admins."
+    },
+    "/subscriptions/{userId}": {
+      "schema": { "$ref": "#/entities/UserSubscription" },
+      "description": "Owner-scoped user Premium subscription status."
+    },
+    "/moderation_reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ModerationReport" },
+      "description": "Content moderation reports readable by reporter and admins, updatable by admins."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminMember" },
+      "description": "Server-managed admin registry for content moderation dashboard access."
+    },
+    "/transport_accounts/{userId}": {
+      "schema": { "$ref": "#/entities/TransportAccount" },
+      "description": "Passenger & driver registration profiles for the Yassir-style transport section."
+    },
+    "/transport_rides/{rideId}": {
+      "schema": { "$ref": "#/entities/TransportRide" },
+      "description": "On-demand ride bookings and live driver dispatch lifecycle."
+    },
+    "/groups/{groupId}": {
+      "schema": { "$ref": "#/entities/GroupChat" },
+      "description": "Group chats where only the Group Leader approves join requests and assigns Admins and Deputy Admins."
+    },
+    "/groups/{groupId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/GroupMessage" },
+      "description": "Messages inside an admitted group with 24h TTL support."
+    },
+    "/activity_notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/ActivityNotification" },
+      "description": "Recipient-scoped social activity notifications for likes, comments, @mentions, profile visits, and group additions."
+    }
+  }
+}
